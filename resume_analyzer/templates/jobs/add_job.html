@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-md-8">
+
+        <div class="card shadow">
+
+            <div class="card-header bg-success text-white">
+
+                <h4>Create Job</h4>
+
+            </div>
+
+            <div class="card-body">
+
+                <form method="POST">
+
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Job Title
+                        </label>
+
+                        <input type="text"
+                               name="title"
+                               class="form-control"
+                               placeholder="Python Django Developer">
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Description
+                        </label>
+
+                        <textarea
+                            name="description"
+                            class="form-control"
+                            rows="5"
+                            placeholder="Enter Job Description"></textarea>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Required Skills
+                        </label>
+
+                        <input type="text"
+                               name="skills"
+                               class="form-control"
+                               placeholder="Python,Django,SQL Server">
+
+                    </div>
+
+                    <button type="submit"
+                            class="btn btn-success">
+
+                        Save Job
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

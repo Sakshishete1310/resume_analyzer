@@ -1,0 +1,140 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-md-8">
+
+        <div class="card shadow-lg border-0">
+
+            <div class="card-header bg-primary text-white">
+
+                <h3 class="mb-0">
+                    Resume Analysis Result
+                </h3>
+
+            </div>
+
+            <div class="card-body">
+
+                <div class="mb-4">
+
+                    <h5 class="text-secondary">
+                        Candidate Name
+                    </h5>
+
+                    <h3 class="fw-bold">
+                       {{ candidate_name }}
+                    </h3>
+
+                </div>
+
+                <hr>
+
+                <div class="mb-4">
+
+                    <h4 class="text-success">
+                        Detected Skills
+                    </h4>
+
+                    <ul class="list-group">
+
+                       {% for skill in skills %}
+<li class="list-group-item">
+    ✅ {{ skill }}
+</li>
+{% endfor %}
+                    </ul>
+
+                </div>
+
+                <div class="mb-4">
+
+                    <h4 class="text-primary">
+                        Match Score
+                    </h4>
+
+<div class="progress" style="height:30px;">
+
+    <div class="progress-bar bg-success"
+         role="progressbar"
+         style="width: {{ score }}%;">
+
+        {{ score }}%
+
+    </div>
+
+</div>
+
+                <div class="mb-4">
+
+                    <h4 class="text-danger">
+                        Missing Skills
+                    </h4>
+
+<ul class="list-group">
+{% for skill in missing %}
+    <li class="list-group-item">
+        ❌ {{ skill }}
+    </li>
+{% empty %}
+    <li class="list-group-item text-success">
+        No missing skills found
+    </li>
+{% endfor %}
+</ul>
+
+                </div>
+
+                <div class="mb-4">
+
+                    <h4 class="text-info">
+                        AI Suggestions
+                    </h4>
+
+<ul class="list-group">
+{% for suggestion in suggestions %}
+    <li class="list-group-item">
+        📘 {{ suggestion }}
+    </li>
+{% empty %}
+    <li class="list-group-item text-success">
+        No suggestions needed
+    </li>
+{% endfor %}
+</ul>
+
+                </div>
+
+                <div class="alert alert-success text-center">
+<div class="alert alert-success text-center">
+
+    {% if score >= 80 %}
+        <h4 class="mb-0">EXCELLENT MATCH</h4>
+
+    {% elif score >= 60 %}
+        <h4 class="mb-0">GOOD MATCH</h4>
+
+    {% elif score >= 40 %}
+        <h4 class="mb-0">AVERAGE MATCH</h4>
+
+    {% else %}
+        <h4 class="mb-0">POOR MATCH</h4>
+
+    {% endif %}
+
+</div>
+                  
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
