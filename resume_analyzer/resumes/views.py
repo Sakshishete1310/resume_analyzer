@@ -1,10 +1,14 @@
 from django.shortcuts import render, redirect
+
+from resume_analyzer.permissions import user_required
+
 from .models import Resume
 
+
+@user_required
 def upload_resume(request):
 
     if request.method == 'POST':
-
         name = request.POST.get('name')
         email = request.POST.get('email')
         phone = request.POST.get('phone')

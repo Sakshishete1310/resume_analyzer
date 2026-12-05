@@ -5,8 +5,8 @@ from .models import ResumeAnalysis
 from .parser import extract_pdf_text
 from .skill_extractor import extract_skills
 from .suggestions import generate_suggestions
-
-
+from resume_analyzer.permissions import user_required
+@user_required
 def analyze_resume(request, resume_id, job_id):
 
     resume = get_object_or_404(Resume, id=resume_id)
